@@ -31,11 +31,13 @@ VERBOSE=true npm test
 ## テストカバレッジ
 
 ### 基本E2Eテスト (`basic.test.ts`)
+
 - ✅ CLIが正常に起動する
 - ✅ 'q'キーで正常に終了する
 - ✅ メニューオプションが正しく表示される
 
 ### 言語サポートテスト (`language.test.ts`)
+
 - ✅ デフォルトで英語メニューが表示される
 - ✅ `--en`フラグで英語メニューが表示される
 - ✅ `--ja`フラグで日本語メニューが表示される
@@ -47,6 +49,7 @@ VERBOSE=true npm test
 ### 主要コンポーネント
 
 **TestRigクラス** (`test-helper.ts`)
+
 - `setup()` - 一時テストディレクトリを作成
 - `runInteractive()` - node-ptyでCLIを起動
 - `poll()` - 期待する出力が現れるまでポーリング
@@ -54,16 +57,19 @@ VERBOSE=true npm test
 - `cleanup()` - テスト成果物をクリーンアップ
 
 **テストパターン**
+
 ```typescript
 const { ptyProcess, promise } = rig.runInteractive();
-let output = '';
-ptyProcess.onData((data) => { output += data; });
+let output = "";
+ptyProcess.onData((data) => {
+	output += data;
+});
 
 // メニューが表示されるまで待機
-await rig.poll(() => output.includes('Baseline Search'), 5000, 100);
+await rig.poll(() => output.includes("Baseline Search"), 5000, 100);
 
 // キー入力を送信
-ptyProcess.write('\x1b'); // ESC
+ptyProcess.write("\x1b"); // ESC
 
 const result = await promise;
 expect(result.exitCode).toBe(0);
@@ -78,26 +84,27 @@ expect(result.exitCode).toBe(0);
 5. 上記のパターンを使ってテストケースを記述
 
 例：
+
 ```typescript
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { TestRig } from './test-helper.js';
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { TestRig } from "./test-helper.js";
 
-describe('新しいテストスイート', () => {
-  let rig: TestRig;
+describe("新しいテストスイート", () => {
+	let rig: TestRig;
 
-  beforeEach(() => {
-    rig = new TestRig();
-  });
+	beforeEach(() => {
+		rig = new TestRig();
+	});
 
-  afterEach(() => {
-    rig.cleanup();
-  });
+	afterEach(() => {
+		rig.cleanup();
+	});
 
-  it('何かをテストする', async () => {
-    rig.setup('何かをテストする');
-    const { ptyProcess, promise } = rig.runInteractive();
-    // ... テスト実装
-  });
+	it("何かをテストする", async () => {
+		rig.setup("何かをテストする");
+		const { ptyProcess, promise } = rig.runInteractive();
+		// ... テスト実装
+	});
 });
 ```
 
@@ -109,13 +116,16 @@ describe('新しいテストスイート', () => {
 ## トラブルシューティング
 
 **テストがタイムアウトする**
+
 - `vitest.config.ts`でタイムアウトを増やす
 - `npm run build`でCLIが正しくビルドされているか確認
 
 **ANSI制御文字の問題**
+
 - アサーション前に`rig.cleanAnsiCodes(output)`を使用して制御文字を除去
 
 **不安定なテスト**
+
 - `rig.poll()`呼び出しのポーリング間隔/タイムアウトを調整
 - 出力をチェックする前にCLIのレンダリングが完了していることを確認
 
