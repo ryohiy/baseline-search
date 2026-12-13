@@ -44,20 +44,20 @@
 	"homepage": "https://github.com/ryohiy/baseline-search#readme",
 	"dependencies": {
 		"compute-baseline": "0.4.0",
-		"ink": "4.4.1",
-		"react": "18.3.1",
+		"ink": "8.0.0",
+		"react": "19.3.1",
 		"web-features": "3.9.1"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.5",
 		"@lydell/node-pty": "1.1.0",
 		"@types/node": "24.8.1",
-		"@types/react": "18.3.24",
+		"@types/react": "19.3.3",
 		"terser": "5.51.4",
 		"typescript": "5.9.3",
 		"vitest": "5.1.2"
 	},
 	"engines": {
-		"node": ">=16.0.0"
+		"node": ">=22"
 	}
 }
