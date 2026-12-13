@@ -1,4 +1,5 @@
 # Baseline Search
+
 English | [日本語](https://github.com/ryohiy/baseline-search/blob/main/README.ja.md)
 
 ![Demo](https://github.com/ryohiy/baseline-search/blob/main/assets/baseline-search-demo.gif)
@@ -6,7 +7,6 @@ English | [日本語](https://github.com/ryohiy/baseline-search/blob/main/README
 A CLI tool to search and browse [Baseline](https://web.dev/baseline) information from the terminal.
 
 Since it uses [web-features](https://github.com/web-platform-dx/web-features) as a data source, you can not only check Baseline information but also view detailed feature information.
-
 
 ## Usage
 
@@ -19,6 +19,7 @@ npx baseline-search --ja
 ```
 
 ## Features
+
 - Free text search functionality
 - Baseline Target list
 - Recent Baseline updates (Last 28 days)

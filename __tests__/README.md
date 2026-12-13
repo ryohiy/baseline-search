@@ -31,11 +31,13 @@ VERBOSE=true npm test
 ## Test Coverage
 
 ### Basic E2E Tests (`basic.test.ts`)
+
 - ✅ CLI starts successfully
 - ✅ Exit gracefully with 'q' key
 - ✅ Display menu options correctly
 
 ### Language Support Tests (`language.test.ts`)
+
 - ✅ Display menu in English by default
 - ✅ Display menu in English with `--en` flag
 - ✅ Display menu in Japanese with `--ja` flag
@@ -47,6 +49,7 @@ This test suite is inspired by [gemini-cli](https://github.com/google-gemini/gem
 ### Key Components
 
 **TestRig Class** (`test-helper.ts`)
+
 - `setup()` - Creates temporary test directory
 - `runInteractive()` - Launches CLI with node-pty
 - `poll()` - Polls for expected output
@@ -54,16 +57,19 @@ This test suite is inspired by [gemini-cli](https://github.com/google-gemini/gem
 - `cleanup()` - Cleans up test artifacts
 
 **Test Pattern**
+
 ```typescript
 const { ptyProcess, promise } = rig.runInteractive();
-let output = '';
-ptyProcess.onData((data) => { output += data; });
+let output = "";
+ptyProcess.onData((data) => {
+	output += data;
+});
 
 // Wait for menu to appear
-await rig.poll(() => output.includes('Baseline Search'), 5000, 100);
+await rig.poll(() => output.includes("Baseline Search"), 5000, 100);
 
 // Send key input
-ptyProcess.write('\x1b'); // ESC
+ptyProcess.write("\x1b"); // ESC
 
 const result = await promise;
 expect(result.exitCode).toBe(0);
@@ -78,26 +84,27 @@ expect(result.exitCode).toBe(0);
 5. Write test cases using the pattern above
 
 Example:
+
 ```typescript
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { TestRig } from './test-helper.js';
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { TestRig } from "./test-helper.js";
 
-describe('My New Test Suite', () => {
-  let rig: TestRig;
+describe("My New Test Suite", () => {
+	let rig: TestRig;
 
-  beforeEach(() => {
-    rig = new TestRig();
-  });
+	beforeEach(() => {
+		rig = new TestRig();
+	});
 
-  afterEach(() => {
-    rig.cleanup();
-  });
+	afterEach(() => {
+		rig.cleanup();
+	});
 
-  it('should do something', async () => {
-    rig.setup('should do something');
-    const { ptyProcess, promise } = rig.runInteractive();
-    // ... test implementation
-  });
+	it("should do something", async () => {
+		rig.setup("should do something");
+		const { ptyProcess, promise } = rig.runInteractive();
+		// ... test implementation
+	});
 });
 ```
 
@@ -109,13 +116,16 @@ describe('My New Test Suite', () => {
 ## Troubleshooting
 
 **Tests timeout**
+
 - Increase timeout in `vitest.config.ts`
 - Check if the CLI is building correctly with `npm run build`
 
 **ANSI code issues**
+
 - Use `rig.cleanAnsiCodes(output)` to strip control characters before assertions
 
 **Flaky tests**
+
 - Adjust polling interval/timeout in `rig.poll()` calls
 - Ensure the CLI has finished rendering before checking output
 
