@@ -43,7 +43,7 @@
 	},
 	"homepage": "https://github.com/ryohiy/baseline-search#readme",
 	"dependencies": {
-		"compute-baseline": "0.4.0",
+		"compute-baseline": "0.5.0",
 		"ink": "8.0.0",
 		"react": "19.3.1",
 		"web-features": "3.9.1"
