@@ -54,7 +54,7 @@
 		"@types/node": "24.8.1",
 		"@types/react": "19.3.3",
 		"terser": "5.51.4",
-		"typescript": "5.9.3",
+		"typescript": "7.0.2",
 		"vitest": "5.1.2"
 	},
 	"engines": {
